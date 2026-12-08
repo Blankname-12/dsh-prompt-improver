@@ -1,4 +1,6 @@
-﻿# Prompt polish
+# Prompt polish
+
+`dsh-prompt-improver` · MIT · a DeepSeek Harness (DSH) plugin bundle.
 
 Adds a **Polish prompt / 优化提示词** control to the composer tool row in the DeepSeek Harness web GUI, left of the send button.
 
