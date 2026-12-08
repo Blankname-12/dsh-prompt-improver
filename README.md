@@ -9,7 +9,7 @@ Adds a **Polish prompt / 优化提示词** control to the composer tool row in t
 3. In the card:
    - the header line says which range is targeted (`选中 23 字` / `整段 87 字`), and the preview below it **highlights the selected part**;
    - **重新获取选区 / Recapture selection** re-reads a new selection from the composer; **改为整段 / Use whole draft** switches to the whole draft;
-   - **重点要求** is a free-text field (max 200 characters) for what this pass should emphasize. It starts filled with **不要废话，不达目的不要交付** (English UI: "No fluff. Do not deliver unless the goal is actually met."), is remembered after you edit it, and clearing it disables that instruction — an empty field is remembered as empty;
+   - **重点要求** is a free-text field (max 200 characters) for what this pass should emphasize. It starts filled with a default instruction (中文界面：不要输出一大段没有意义的文字浪费token；目的未达成时不要交付……；English UI: a matching English sentence), is remembered after you edit it, and clearing it disables that instruction — an empty field is remembered as empty;
    - **篇幅 / Length** sets the target size for the rewrite: 自动 (default rule) / 精简 (about 0.6× the draft) / 保持 (about the same) / 展开 (about 1.5–2×), and the choice is remembered;
    - the direction chips choose what to cover — 设定身份, 完善细节, 交付产品, 边界约束, plus 补全背景, 明确目标, 验收标准, 受众与语气.
 4. Click **优化 / Polish**. The request runs in the background: the card can be closed and the composer stays usable.

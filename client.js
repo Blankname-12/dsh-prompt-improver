@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Prompt polish — Client half.
  *
  * Two registrations, split by scope: a Session-scoped trigger in the composer
@@ -27,8 +27,8 @@ window.__ModuleLoader__.load({
 
     /** Initial emphasis note per locale, before the user edits the field. */
     const DEFAULT_FOCUS = {
-      zh: '不要废话，不达目的不要交付',
-      en: 'No fluff. Do not deliver unless the goal is actually met.',
+      zh: '不要输出一大段没有意义的文字浪费token；目的未达成时不要交付，每次交付之前想清楚能不能做的更好，你自己能发现的问题，对下一步有想法就自己实现，不要装傻。',
+      en: 'Do not output long stretches of meaningless text that waste tokens. Do not deliver unless the goal is met. Before each delivery, think about whether it can be done better. Fix the problems you can find yourself. If you have an idea for the next step, implement it yourself instead of playing dumb.',
     }
 
     /** Manual length targets; `auto` keeps the shared policy's own rule. */
@@ -275,6 +275,16 @@ window.__ModuleLoader__.load({
     }
 
     /**
+     * Emphasis defaults from earlier versions. A stored value equal to one of
+     * these was not a user edit, so it migrates to the current default instead
+     * of pinning the old wording forever.
+     */
+    const LEGACY_FOCUS = [
+      '不要废话，不达目的不要交付',
+      'No fluff. Do not deliver unless the goal is actually met.',
+    ]
+
+    /**
      * Read the persisted emphasis note.
      *
      * A stored empty string means the user cleared the field on purpose, so it
@@ -283,7 +293,9 @@ window.__ModuleLoader__.load({
     function loadFocus(fallback) {
       try {
         const raw = window.localStorage.getItem(FOCUS_KEY)
-        return typeof raw === 'string' ? raw.slice(0, FOCUS_LIMIT) : fallback
+        if (typeof raw !== 'string') return fallback
+        if (LEGACY_FOCUS.includes(raw)) return fallback
+        return raw.slice(0, FOCUS_LIMIT)
       } catch {
         return fallback
       }
