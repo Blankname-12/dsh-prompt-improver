@@ -1,0 +1,3 @@
+﻿# 发布到 npm 之后，把下面一行换成真实的 npm 包名（每行一个包名或 https Git 仓库 URL）。
+# 生成器会忽略空行和以 # 开头的行。
+dsh-prompt-improver
